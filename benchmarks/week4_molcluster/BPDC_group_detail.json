@@ -1,0 +1,138 @@
+{
+ "name": "BPDC",
+ "gamma": 2.5075,
+ "n_atoms": 18,
+ "n_groups": 8,
+ "beads": [
+  {
+   "bead": 0,
+   "atoms": [
+    0,
+    1,
+    2
+   ],
+   "size": 3,
+   "elems": "C",
+   "ring_atoms": 3
+  },
+  {
+   "bead": 1,
+   "atoms": [
+    3,
+    4
+   ],
+   "size": 2,
+   "elems": "C",
+   "ring_atoms": 2
+  },
+  {
+   "bead": 2,
+   "atoms": [
+    5
+   ],
+   "size": 1,
+   "elems": "C",
+   "ring_atoms": 1
+  },
+  {
+   "bead": 3,
+   "atoms": [
+    6
+   ],
+   "size": 1,
+   "elems": "C",
+   "ring_atoms": 1
+  },
+  {
+   "bead": 4,
+   "atoms": [
+    7,
+    8
+   ],
+   "size": 2,
+   "elems": "C",
+   "ring_atoms": 2
+  },
+  {
+   "bead": 5,
+   "atoms": [
+    9,
+    10,
+    11
+   ],
+   "size": 3,
+   "elems": "C",
+   "ring_atoms": 3
+  },
+  {
+   "bead": 6,
+   "atoms": [
+    12,
+    13,
+    14
+   ],
+   "size": 3,
+   "elems": "CO",
+   "ring_atoms": 0
+  },
+  {
+   "bead": 7,
+   "atoms": [
+    15,
+    16,
+    17
+   ],
+   "size": 3,
+   "elems": "CO",
+   "ring_atoms": 0
+  }
+ ],
+ "vocab_hits": {
+  "benzene_ring": {
+   "matches": 2,
+   "kept": 0,
+   "split": 2
+  },
+  "carboxylic_acid": {
+   "matches": 2,
+   "kept": 2,
+   "split": 0
+  }
+ },
+ "departures": [
+  {
+   "group": "benzene_ring",
+   "atoms": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "beads": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "group": "benzene_ring",
+   "atoms": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "beads": [
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "n_departure": 2,
+ "n_matched": 4
+}
