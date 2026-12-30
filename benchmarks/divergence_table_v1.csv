@@ -1,0 +1,15 @@
+分子名,条目,D1珠子数量,D2官能团保持,D3可表达性,D4空间可分性,等级,潜在组装影响,证据来源,对比完整性,待第6周检验项
+BPDC,整体,一致(8 vs 8),—,显著,一致,显著,,week3_mapper/BPDC.txt; week4_molcluster/BPDC_group_detail.json,完整,γ敏感性:单碳珠是否在更低γ下消失
+BPDC,羧基×2,—,"一致(两侧均为{12,13,14}/{15,16,17}独立成珠)",一致(SP2 vs CO珠 3原子 可表达),一致(两羧基分离于联苯两端),一致,,"week3_mapper/BPDC.txt beads 6,7; BPDC_group_detail.json beads 6,7",完整,
+BPDC,苯环×2,—,轻微(两侧均整环3珠 环边界不同: Mapper 2/2/2 vs MolCluster 3/2/1与1/2/3),显著(MolCluster出现单碳珠 bead2={5} bead3={6} Martini 3无单重原子芳香珠),一致(环内原子连通 未跨环合并),显著,单碳珠在itp中无可表达珠型 需人工并珠 映射自动化程度被高估,BPDC_group_detail.json beads 0-5,完整,手动干预可行性:并珠到相邻TC5后键接网络是否保持
+Folate,整体,对比不完整(Mapper无输出),—,显著,—,显著,,Mapper_baseline_summary.csv Folate行; Folate_group_detail.json,不完整(仅MolCluster侧),—
+Folate,可表达性缺口(Mapper侧),—,—,显著(蝶呤嘧啶酮环+谷氨酸尾两处字典/算法未覆盖 Mapper完全失败),—,显著,规则路线对含稠杂环底物不可用 超分子体系中叶酸类客体的映射只能依赖学习路线,docs/Mapper_precheck_log.md; benchmarks/MolCluster_groups_summary.md 第3节,不完整,—
+Folate,羧基×2+酰胺键(MolCluster侧),—,"一致(羧基{12,13,14}/{15,16,17}与酰胺完整保留 vocab保护命中)",一致,一致(两羧基分离),一致,,"Folate_group_detail.json beads 0,3,4; group_loss_check.md",不完整,
+Folate,蝶呤环(MolCluster侧),—,"显著(蝶呤环无vocab保护 骨架并入bead7={23,24,26,27,28,29,30,31} 8原子C/N/O混合大珠)","显著(8原子混合珠不可表达 且对γ∈[0.01,2]不敏感=嵌入空间域偏移)",—,显著,蝶呤环识别面(氢键给体/受体图案)在珠子层面丢失 主客体识别保真度可能被高估,group_loss_check.md 第3节; Folate_group_detail.json bead 7,不完整,γ敏感性已初步判明(平台); 比例型N_target或扩展vocab(蝶啶/嘌呤SMARTS)后重测
+alpha-CD,整体,轻微(Mapper 24 vs MolCluster 23 差1 r偏差-4.1% ε内),—,显著(两侧各出现不可表达珠子 见下行),一致(两侧均按6个糖残基分珠 无跨残基合并),显著,,week3_mapper/alpha-CD.txt; week4_molcluster/alpha-CD_group_detail.json; benchmarks/MolCluster_groups_summary.md 第3节,完整,γ敏感性:单碳珠消失阈值与N_groups随γ变化曲线
+alpha-CD,羟基×18,—,一致(MolCluster 18/18完整保留; Mapper羟基O归入TP1/TN4a/SP4珠 无羟基并入非极性珠),一致,—,一致,,group_loss_check.md 第1节; alpha-CD_group_detail.json vocab_hits.alcohol,完整,
+alpha-CD,糖苷氧/环氧×12,—,轻微(MolCluster 12/12跨珠属分辨率固有; Mapper桥氧归入SP4/TN4a珠 两路线归属处理不同但化学上均可接受),一致,一致(桥氧未导致残基间合并),轻微,,"group_loss_check.md 第1节; week3_mapper/alpha-CD.txt beads 2,3,9,12,15,18",完整,—
+alpha-CD,邻二醇×6(MolCluster侧),—,轻微(5/6保留 1/6拆分 原子49-52跨bead 16/18),一致,—,轻微,,group_loss_check.md 第1节; alpha-CD_group_detail.json departures.diol,完整,—
+alpha-CD,"Mapper TC3珠(bead 16={44,45})",—,显著(糖环碳落入非极性TC3 违背Martini极性分层 Week3已判不可接受),显著,—,显著,α-CD外表面亲水性在Mapper侧被低估 内疏外亲拓扑失真 空腔包结行为的溶剂化驱动可能被误估,week3_mapper/alpha-CD.txt bead 16; docs/Week3_mapper_log.md,完整,手动干预可行性:TC3并入相邻SN6/TN4a后珠子大小与键接网络是否一致
+alpha-CD,MolCluster 单碳珠(bead 3/6/9/13),—,一致(各残基羟基与环碳归属化学可辨),显著(单原子C珠 Martini 3不可表达 高γ=7.5隔离细结构邻域所致),—,显著,单碳珠在itp中无可表达珠型 需人工并珠 映射自动化程度被高估,"alpha-CD_group_detail.json beads 3,6,9,13; MolCluster_groups_summary.md 第1节",完整,γ敏感性:降γ消除单碳珠后N_groups是否仍在ε内
+Folate–M2+,配位方向可表达性(定性 不运行独立映射),—,"显著(MolCluster侧羧基为单珠{12,13,14}/{15,16,17} 珠内两个O不可区分 单齿/双齿配位在珠子层面不可区分)",—,显著,显著,多齿螯合几何信息丢失 M2+交联网络的配位数与桥联模式可能被误判,"Folate_group_detail.json beads 3,4; group_loss_check.md 第1节",不完整(仅定性),配位层级拆解:是否需要虚拟位点或方向性珠子表达羧基-金属配位
